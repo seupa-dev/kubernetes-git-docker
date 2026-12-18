@@ -1,0 +1,195 @@
+
+
+
+--------------------------- Commande de Git ------------------------------------------ 
+
+
+# création d'une branche 
+
+git checkout -b développement 
+
+# se déplacer d'une branche vers une autre 
+
+Git checkout nom_de_la_branche_que_l'on_veut_partir "
+
+# voir l'évolution de son projet 
+
+Git status 
+
+# voir les log 
+
+Git log 
+
+# initialiser un depot git 
+ 
+Git init 
+
+# ajouter les fichier 
+
+Git add . 
+
+# faire un commit ou créer une version de l'app
+
+Git commit "version1.0"
+
+# acceder a l'hditeur vim du terminal (:wq en fin )
+ 
+Git commit
+
+# empoter le travail de la branche développement vers la branche main en étant sur la branche Main 
+
+Git merge développement
+
+# récupérer les modifications 
+
+Git pull origin main 
+
+------------------------------- Commande de Kubernetes ---------------------------------
+
+
+
+## prerequis installation de kind 
+
+# creation de déploiement   
+
+Kubectl create deployment mysql --image=mysql:8.3.0 --port=3306 --replicas=1 --dry-run=client -o yaml
+
+# creation de service 
+
+Kubectl create service clusterip mysql --tcp=3306:3306 --dry-run=client -o yaml 
+
+# creation de secrets 
+
+Kubectl create secret generic mysql-secrets --from-literal=mysql_root_password=mysql --dry-run=client -o yaml
+
+# pour executer tout ce qui se trouve dans le fichier mysql.yaml
+
+Kubectl apply -f mysql.yaml
+
+
+# pour visualiser tout ce qui a été créer dans le cluster (pods ,services,replicas,deploiement ... ) 
+
+Kubectl get all 
+
+ 
+# visualiser les secrets 
+
+Kubectl get secrets 
+
+# visualiser les configMap
+
+Kubectl get configmap 
+
+# visualiser les volume persistent claims (qui demande de l'espace memoire )qui ont été créer 
+
+Kubectl get pvc
+
+# visualiser les volume persistent qui ont été créer 
+
+Kubectl get pv
+
+# visualiser les Pods 
+
+Kubectl get pods 
+
+# visualiser les logs du pod
+
+Kubectl logs -f nom_pods
+
+ 
+# visualiser les services 
+
+Kubectl get svc 
+
+# creer un túnel de communication ou permet aux autres  pods de joindre mysql:3306
+
+Kubectl port-forward svc/mysql 3306:3306
+
+# pour executer tout les fichiers  qui se trouvent dans le repertoire infrastructure 
+
+Kubectl apply -f infrastructure
+
+# creer un túnel de communication ou permet aux autres  pods de joindre keycloak
+
+  # NB:pour avoir accès par exemple a keycloak  on tape sur notre machine localhost:8080 
+
+Kubectl port-forward svc/keycloak 8080:8080
+
+# pour executer tout les fichiers  qui se trouvent dans le repertoire application
+
+Kubectl apply -f application
+
+# supprimer le service et service qui se trouve dans le fichier frontend.yaml
+
+Kubectl delete -f frontend.yaml
+
+
+
+
+
+---------------------------------- Commande docker -------------------------------------------
+
+# dockorisation du frontend
+
+Docker build -t frontend . 
+
+# on Tage sur notre compte en ligne docker 
+
+Docker tag frontend:latest nom_utilisateur/frontend:latest
+
+# on push sur notre compte docker en ligne 
+
+Docker push nom_utilisateur/frontend:latest
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
